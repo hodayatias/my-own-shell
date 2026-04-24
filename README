@@ -1,0 +1,52 @@
+Operating System - Assignment 2: My Own Shell
+
+Authors: Hodaya Atias and Steven Sbitnev
+ID: 322615675, 324265883
+
+DESCRIPTION:
+
+This project is a custom command-line shell wrriten in C for Linux environments.
+It acts as a user interface to the operating system kernel, capable of parsing commands, creating isolated child processes, handling input/output redirection, and piping commands.
+
+FILES INCLUDED:
+
+1. main.c - Contains the main execution loop, reading user input, and piping logic.
+2. shell.c - Contains the implementions of the shell's helper functions.
+3. shell.h - Header file containing function prototypes.
+4. tree.c - A custom implementation of the 'tree' commmand.
+4. readme.txt - This documentation file.
+
+HOW TO COMPILE:
+
+To compile the shell, navigate to the directory containing the source files and run the following command in the terminal:
+gcc main.c shell.c -o shell
+(Note: The 'tree.c' file is compiled automatically by the shell during runtime using the compile_tree() function).
+
+HOW TO RUN:
+
+After successful compilation, start the shell by typing:
+./shell
+
+SUPPORTED FEATURES & COMMANDS:
+
+* Built-in commands: 
+  - 'cd <path>': Changes the current working directory.
+  - 'exit': Terminates the shell process gracefully.
+* Custom commands:
+  - 'tree': Prints the contents of the current directory and subdirectories in a tree-like format.
+* System commands: 
+  - Supports standard Linux utilities (e.g., pwd, ls, cat, wc, cp, clear, grep) executed via standard system calls.
+* Redirection:
+  - Supports output redirection to a file using the '>' operator. (e.g., ls -l > output.txt).
+* Piping:
+  - Supports piping between two processes using the '|' operator. (e.g., ls -l | wc -l).
+
+DESIGN NOTES & ASSUMPTIONS:
+
+* Input Handling: To ensure maximum compatibility and seamless compilation
+  on the grader's environment without requiring the installation of external
+  dependencies (such as 'libreadline-dev'), the shell uses standard 'fgets'
+  for input processing rather than the 'readline' library. This guarantees
+  that the program builds and runs out-of-the-box on any standard Linux machine.
+* Maximum Path Length: The maximum path length used in the 'tree' command 
+  is defined as 1024 characters, as recommended.
